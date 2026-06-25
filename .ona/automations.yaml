@@ -1,0 +1,34 @@
+tasks:
+  installDeps:
+    name: Install dependencies
+    description: Resolve and install the Pixi environment from pixi.lock.
+    command: |
+      pixi install
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  check:
+    name: Check
+    description: Compile sources and run the unit tests.
+    command: |
+      pixi run check
+    triggeredBy:
+      - manual
+    dependsOn:
+      - installDeps
+
+services:
+  serve:
+    name: serve
+    description: Pixi-managed Python HTTP service on port 8000.
+    triggeredBy:
+      - manual
+      - postEnvironmentStart
+    commands:
+      start: |
+        ona environment port open 8000 --dont-wait --admission creator_only --name "serve"
+        pixi run serve
+      ready: |
+        curl -sf http://localhost:8000/healthz
