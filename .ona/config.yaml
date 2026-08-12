@@ -1,0 +1,29 @@
+tasks:
+  install-dependencies:
+    name: Install dependencies
+    command: pixi install
+    triggeredBy:
+      - manual
+      - postDevcontainerStart
+      - prebuild
+
+  check:
+    name: Check
+    command: pixi run check
+    dependsOn:
+      - install-dependencies
+    triggeredBy:
+      - manual
+
+services:
+  server:
+    name: Pixi service
+    description: Development HTTP service
+    commands:
+      start: |
+        ona environment port open 8000 --admission creator_only --name "Pixi service"
+        pixi run serve
+      ready: curl -fsS http://localhost:8000/healthz >/dev/null
+    triggeredBy:
+      - manual
+      - postEnvironmentStart

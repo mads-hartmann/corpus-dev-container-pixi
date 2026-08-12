@@ -1,0 +1,7 @@
+{
+  "name": "corpus-dev-container-pixi",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  }
+}
